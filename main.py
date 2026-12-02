@@ -25,8 +25,6 @@ LOG_TARGET = os.getenv('PREDICTION_LOG', 'predictions.jsonl')   # a file name, o
 LOG_TO_STDOUT = LOG_TARGET.lower() == 'stdout'
 LOG_FILE = Path(LOG_TARGET)
 
-DEFAULT_ORIGINS = 'http://localhost:5173,http://localhost:8080'
-CORS_ORIGINS = [o.strip() for o in os.getenv('CORS_ORIGINS', DEFAULT_ORIGINS).split(',')]
 
 
 state = {}                      # holds the loaded models
@@ -60,26 +58,17 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title='CampusConnect Placement Predictor', version='1.0', lifespan=lifespan)
 
-from fastapi.middleware.cors import CORSMiddleware
-
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "https://campus-connect-jzs8.onrender.com"
+        "http://localhost:5173",
+        "http://localhost:8080",
+        "https://campus-connect-jzs8.onrender.com",
     ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=CORS_ORIGINS,
-    allow_methods=['GET', 'POST'],
-    allow_headers=['*'],
-)
-
-
 
 
 # ---------- Request and response shapes (validated by Pydantic) ----------
