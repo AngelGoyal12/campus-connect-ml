@@ -60,6 +60,17 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title='CampusConnect Placement Predictor', version='1.0', lifespan=lifespan)
 
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://campus-connect-jzs8.onrender.com"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 app.add_middleware(
     CORSMiddleware,
